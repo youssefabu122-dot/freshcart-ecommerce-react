@@ -5,7 +5,9 @@ import { cookies } from "next/headers";
 
 export async function getMyToken() {
 
-    const x = (await cookies()).get("next-auth.session-token")?.value
+    // NextAuth adds the "__Secure-" prefix to this cookie on HTTPS.
+    const store = await cookies()
+    const x = (store.get("__Secure-next-auth.session-token") ?? store.get("next-auth.session-token"))?.value
 
     const token = await decode({
         token: x,
